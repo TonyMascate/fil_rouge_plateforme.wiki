@@ -1,7 +1,7 @@
 ```mermaid
 erDiagram
 
-    %% Entités
+    %% Entités du MCD (pas de types, pas de PK/FK)
     USER {
         id_utilisateur
         firstname
@@ -34,12 +34,12 @@ erDiagram
         expire_at
     }
 
-    %% Associations issues du MCD (Merise)
-    USER ||--o{ ALBUM : "POSSEDER"
-    USER ||--o{ PHOTO : "POSSEDER"
+    %% Associations + cardinalités du MCD
+    USER  ||--o{ ALBUM : "POSSEDER"
+    USER  ||--o{ PHOTO : "POSSEDER"
+    ALBUM ||--o{ LIEN  : "POSSEDER"
 
-    ALBUM ||--o{ LIEN : "POSSEDER"
-
-    ALBUM ||--o{ PHOTO : "CONTENIR"
+    %% relation N,N
+    ALBUM }o--o{ PHOTO : "CONTENIR"
 
 ```
