@@ -4,58 +4,44 @@ classDiagram
 
     class Media {
         <<abstract>>
-        +id
-        +title
-        +created_at
+        +title: string
+        +createdAt: \DateTime
+        +rename(newTitle)
     }
 
     class Photo {
-        +uuid
-        +size
-        +type_mime
+        +uuid: string
+        +size: float
+        +typeMime: string
     }
 
     class Album {
-        +shared
-        +toggleShare()
+        +id: int
+        +title: string
+        +shared: bool
+        +createdAt: \DateTime
     }
 
     class User {
-        +id
-        +firstname
-        +lastname
-        +email
+        +id: int
+        +firstname: string
+        +lastname: string
+        +email: string
+        +passwordHash: string
+        +inscriptionDate: \DateTime
     }
 
     class Lien {
-        +token
-        +expire_at
-        +isExpired()
+        +id: int
+        +token: string
+        +createdAt: \DateTime
+        +expireAt: \DateTime
     }
 
     Media <|-- Photo
-    Media <|-- Album
-    User "1" --> "0..*" Album : possede
-    User "1" --> "0..*" Photo : possede
-    Album "1" --> "0..*" Lien : genere
-    Album "0..*" --> "0..*" Photo : contient
-
-    direction LR
-
-    class AlbumService {
-        +createAlbum(user, data)
-        +shareAlbum(album)
-        +addPhoto(album, photo)
-    }
-
-    class PhotoService {
-        +upload(user, file)
-        +delete(photo)
-    }
-
-    class LinkService {
-        +generateLink(album)
-    }
-
+    User "1" --> "0..*" Album
+    User "1" --> "0..*" Photo
+    Album "1" --> "0..*" Lien
+    Album "0..*" --> "0..*" Photo
 
 ```
