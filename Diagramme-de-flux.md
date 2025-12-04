@@ -10,10 +10,10 @@ flowchart LR
         db[(Base de donnees)]
     end
 
-    user --> proxy
-    proxy --> frontend
-    proxy --> backend
-    frontend --> backend
-    backend --> db
+    user -->|HTTPS| proxy
+    proxy -->|HTTP web| frontend
+    proxy -->|HTTP api| backend
+    frontend -->|HTTP requests| backend
+    backend -->|SQL queries| db
 
 ```
