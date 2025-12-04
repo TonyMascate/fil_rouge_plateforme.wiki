@@ -1,14 +1,5 @@
 ```mermaid
 erDiagram
-    %% rangée 1 : disposition horizontale
-    USER
-    ALBUM
-    PHOTO
-    LIEN
-
-    %% rangée 2 : table associative
-    PHOTO_ALBUM
-
     %% Relations
     USER ||--o{ ALBUM : possede
     USER ||--o{ PHOTO : possede
