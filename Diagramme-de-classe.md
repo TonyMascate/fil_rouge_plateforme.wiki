@@ -40,4 +40,23 @@ classDiagram
     Album "1" --> "0..*" Lien : genere
     Album "0..*" --> "0..*" Photo : contient
 
+classDiagram
+    direction LR
+
+    class AlbumService {
+        +createAlbum(user, data)
+        +shareAlbum(album)
+        +addPhoto(album, photo)
+    }
+
+    class PhotoService {
+        +upload(user, file)
+        +delete(photo)
+    }
+
+    class LinkService {
+        +generateLink(album)
+    }
+
+
 ```
