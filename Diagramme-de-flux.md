@@ -7,13 +7,14 @@ flowchart LR
         proxy[Reverse Proxy]
         frontend[Next.js Frontend]
         backend[NestJS Backend]
-        db[(Base de donnees)]
+        db[(Database)]
     end
 
-    user --> proxy
-    proxy --> frontend
-    proxy --> backend
-    frontend --> backend
-    backend --> db
+    user -->|HTTPS| proxy
+    proxy -->|HTTP_web| frontend
+    proxy -->|HTTP_api| backend
+    frontend -->|HTTP_api| backend
+    backend -->|SQL| db
+
 
 ```
