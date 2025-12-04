@@ -7,23 +7,17 @@ classDiagram
         +id
         +title
         +created_at
-        +rename(newTitle)
     }
 
     class Photo {
         +uuid
         +size
         +type_mime
-        +resize()
-        +delete()
     }
 
     class Album {
         +shared
-        +addPhoto(photo)
-        +removePhoto(photo)
-        +share()
-        +unshare()
+        +toggleShare()
     }
 
     class User {
@@ -31,16 +25,11 @@ classDiagram
         +firstname
         +lastname
         +email
-        +login()
-        +logout()
-        +createAlbum()
-        +uploadPhoto()
     }
 
     class Lien {
         +token
         +expire_at
-        +generate()
         +isExpired()
     }
 
