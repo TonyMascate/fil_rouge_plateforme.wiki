@@ -1,120 +1,149 @@
-Choix d’infrastructure : performance et éco-responsabilité
-1. Introduction
+# Note de Veille Technologique & Green IT  
+## Choix d’infrastructure : performance et éco-responsabilité
 
-Dans le cadre de la conception d'une application web moderne composée d’un frontend Next.js, d’une API NestJS exécutée avec Bun, d’une base de données et d’un reverse proxy Traefik orchestrés via Docker, il est essentiel de sélectionner des technologies à la fois performantes, pérennes et éco-responsables.
+---
 
-Cette note présente une veille technologique structurée et explique les raisons pour lesquelles ces technologies ont été retenues, sous l’angle de :
+## 1. Présentation des technologies utilisées
 
-la performance globale (rapidité, latence, efficacité),
+### 1.1 Traefik (Reverse Proxy)
 
-la maintenabilité de l’infrastructure,
+**Caractéristiques principales de Traefik :**
+- Intégration native avec Docker : il découvre automatiquement les conteneurs via des labels.
+- Gestion automatique de HTTPS avec Let’s Encrypt.
+- Routage dynamique : pas besoin de reconfigurer manuellement à chaque nouveau service.
 
-la réduction de l’impact environnemental (Green IT).
+**Intérêt pour la performance :**
+- Réduction de la latence grâce à un routage rapide.
+- Possibilité de mettre en cache certaines réponses.
+- Centralisation du chiffrement TLS.
 
-2. Présentation des technologies sélectionnées
+**Intérêt pour le Green IT :**
+- Un seul composant gère l’ensemble du trafic.
+- Moins de services redondants et moins de configuration manuelle.
+- Infrastructure plus simple ⇒ moins de ressources consommées pour l’exploitation et la maintenance.
 
-Chaque technologie est expliquée comme si le lecteur ne la connaissait pas.
+---
 
-2.1 Traefik — Reverse Proxy moderne et léger
+### 1.2 Bun (Runtime JavaScript)
 
-Traefik est un reverse proxy, c’est-à-dire un serveur placé devant toutes les autres applications.
-Il reçoit les requêtes des utilisateurs et les redirige vers le bon service (frontend, backend…).
+**Caractéristiques principales de Bun :**
+- Utilise le moteur JavaScriptCore (le moteur JS de Safari).
+- Écrit en Zig, un langage système conçu pour la performance.
+- Intègre un gestionnaire de paquets, un bundler et un test runner.
+- Compatible avec beaucoup de projets prévus pour Node.js.
 
-Pourquoi un reverse proxy ?
+**Intérêt pour la performance :**
+- Temps d’exécution plus rapide que Node.js dans de nombreux cas.
+- Installation des dépendances plus rapide.
+- Gestion optimisée des accès disque et réseau.
 
-Il centralise la gestion du trafic.
+**Intérêt pour le Green IT :**
+- Moins de cycles CPU utilisés pour les mêmes traitements.
+- Builds et tests plus rapides ⇒ moins de consommation dans les pipelines CI/CD.
+- Meilleure efficience énergétique pour le backend.
 
-Il applique du HTTPS, des règles de sécurité et de compression.
+---
 
-Il peut router différents chemins vers différents services (/ → front, /api → back).
+### 1.3 NestJS (Framework Backend)
 
-Pourquoi Traefik ?
+**Caractéristiques principales :**
+- Architecture claire et maintenable.
+- Support natif de TypeScript.
+- Intégration simple avec des bases de données (via TypeORM).
+- Facilite la mise en place de bonnes pratiques (tests, séparation des responsabilités).
 
-Très bien intégré à Docker (auto-découverte des conteneurs).
+**Intérêt pour la performance :**
+- Organisation du code qui facilite les optimisations.
+- Meilleure maîtrise des flux et des dépendances.
+- Permet de structurer un backend scalable.
 
-Configuration simple grâce aux labels Docker.
+**Intérêt pour le Green IT :**
+- Une architecture claire prolonge la durée de vie du projet (moins de réécriture complète).
+- Moins de “code spaghetti” ⇒ moins de bugs ⇒ moins de temps et de ressources dépensées en corrections.
+- Facilite le refactoring progressif au lieu de tout recommencer.
 
-Léger et extrêmement rapide.
+---
 
-Gère automatiquement les certificats HTTPS avec Let’s Encrypt.
+### 1.4 Next.js (Framework Frontend)
 
-Avantage Green IT :
-Un seul composant remplace plusieurs configurations manuelles → moins de serveurs → moins de consommation.
+**Caractéristiques principales :**
+- SSR (Server-Side Rendering) : les pages sont générées côté serveur avant d’être envoyées au navigateur.
+- SSG (Static Site Generation) : les pages sont générées une fois au build, puis servies comme des fichiers statiques.
+- Optimisation automatique des images (compression, redimensionnement).
+- Découpage automatique du code (code splitting).
 
-2.2 Bun — Runtime JavaScript ultrarapide et économe
+**Intérêt pour la performance :**
+- Temps de chargement plus rapide grâce au pré-rendu.
+- Meilleure expérience utilisateur (pages plus réactives, optimisées).
+- Diminution des ressources chargées inutilement.
 
-Bun est un runtime JavaScript (comme Node.js) mais beaucoup plus moderne et rapide.
+**Intérêt pour le Green IT :**
+- Moins de données transférées sur le réseau.
+- Pages statiques très peu coûteuses à servir.
+- Moins de rechargements complets de page.
 
-Comment fonctionne Bun ?
+---
 
-Utilise le moteur JavaScriptCore (Safari), plus performant dans certains cas.
+### 1.5 Docker & Docker Compose (Conteneurisation)
 
-Écrit en Zig, un langage bas niveau optimisé.
+**Différence avec une machine virtuelle :**
+- Une VM embarque un système d’exploitation complet.
+- Un conteneur partage le noyau de l’OS hôte et n’embarque que ce qui est nécessaire à l’application.
 
-Contient un gestionnaire de packages et un bundler intégrés.
+**Docker Compose :**
+- Fichier de configuration (YAML) décrivant l’ensemble des services : proxy, frontend, backend, base de données, etc.
+- Permet de lancer toute l’infrastructure avec une seule commande (`docker compose up`).
 
-Pourquoi Bun est performant ?
+**Intérêt pour la performance :**
+- Démarrage rapide des services.
+- Faible consommation au niveau CPU/RAM.
+- Isolation propre entre les composants (moins de conflits).
 
-Build plus rapides (5 à 20× plus rapide que Node).
+**Intérêt pour le Green IT :**
+- Une même machine physique peut héberger plusieurs conteneurs efficacement.
+- Moins de serveurs nécessaires pour héberger la même application.
+- Simplification du déploiement, limitant les erreurs et les redéploiements inutiles.
 
-Exécution plus efficace en CPU.
+---
 
-Moins de overhead dans les opérations réseau et fichiers.
+## 2. Analyse des choix sous l’angle de la performance
 
-Avantage Green IT :
-Des tâches plus rapides = moins de cycles CPU = moins d'énergie consommée.
+1. **Traefik** :  
+   - Améliore la vitesse de réponse grâce à un routage optimisé.
+   - Centralise HTTPS, ce qui simplifie la configuration et réduit les erreurs.
 
-2.3 NestJS — Framework backend structuré et durable
+2. **Bun + NestJS** :  
+   - Bun exécute le JavaScript plus rapidement que Node.js dans de nombreux cas.
+   - NestJS fournit une structure qui aide à garder le backend performant et organisé.
 
-NestJS est un framework backend basé sur TypeScript proposant une architecture modulaire et claire.
+3. **Next.js** :  
+   - Le pré-rendu des pages (SSR/SSG) réduit le travail du navigateur.
+   - L’optimisation des images et des scripts diminue le temps de chargement.
 
-Ce qu’apporte NestJS :
+4. **Docker** :  
+   - Permet d’exécuter plusieurs services sur la même machine avec peu d’overhead.
+   - Facilite le scaling horizontal si nécessaire (ajout de conteneurs).
 
-Organisation en contrôleurs, services, modules.
+---
 
-Injection de dépendances (design propre et testable).
+## 3. Analyse des choix sous l’angle Green IT
 
-Structure qui évite le code spaghetti.
+1. **Efficience du backend (Bun)** :  
+   - Moins de cycles CPU pour exécuter les mêmes traitements que Node.js.
+   - Réduction de la consommation énergétique globale du serveur.
 
-Compatible avec Bun pour de meilleures performances.
+2. **Optimisation du front (Next.js)** :  
+   - Pages et assets optimisés = moins de données transférées.
+   - Moins de bande passante utilisée ⇒ moins d’énergie côté serveur et côté client.
 
-Avantage Green IT :
-Une architecture durable = moins de réécritures = moins de ressources consommées à long terme.
+3. **Conteneurisation (Docker)** :  
+   - Une meilleure utilisation du matériel physique.
+   - Moins de serveurs requis pour faire tourner l’application.
 
-2.4 Next.js — Framework React orienté performance
+4. **Architecture durable (NestJS)** :  
+   - Code mieux structuré = projet plus facilement maintenable.
+   - Moins de réécriture complète = moins d’énergie consommée sur le long terme.
 
-Next.js est un framework basé sur React qui améliore la performance et l'expérience utilisateur.
-
-Capacités importantes :
-
-SSR : rendu côté serveur.
-
-SSG : génération de pages statiques ultra-rapides.
-
-Image Optimization : compression et redimensionnement automatiques.
-
-Code splitting : chargement uniquement du nécessaire.
-
-Avantage Green IT :
-
-Moins de données transférées.
-
-Pages statiques = coûts serveurs très faibles.
-
-Une UX améliorée → moins de rechargements inutiles.
-
-2.5 Docker & Docker Compose — Conteneurs légers et efficaces
-Qu’est-ce qu’un conteneur ?
-
-Un conteneur est une “mini-application” isolée, plus légère qu’une machine virtuelle car elle ne contient pas un OS complet, mais partage le kernel hôte.
-
-Pourquoi Docker ?
-
-Démarrage très rapide.
-
-Excellente portabilité.
-
-Consommation de ressources beaucoup plus faible qu'une VM.
-
-Avantage Green IT :
-Une machine peut héberger beaucoup plus de conteneurs que de machines virtuelles → efficacité énergétique supérieure.
+5. **Traefik comme point d’entrée unique** :  
+   - Réduit la complexité de l’architecture réseau.
+   - Simplifie la gestion des certificats et des règles de routage.
