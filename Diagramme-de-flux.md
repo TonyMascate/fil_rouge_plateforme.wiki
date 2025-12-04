@@ -1,20 +1,20 @@
 ```mermaid
 flowchart LR
-    user[Utilisateur<br/>(navigateur web)]
-    
-    subgraph docker[Stack Docker]
+    user[Utilisateur]
+
+    subgraph docker[Docker Stack]
         direction LR
-        
-        proxy[Reverse Proxy<br/>(NGINX / Traefik)]
-        web[Next.js<br/>Frontend Web]
-        api[NestJS<br/>API Backend]
-        db[(Base de données<br/>SQL)]
+        proxy[Reverse Proxy]
+        web[Next.js Frontend]
+        api[NestJS Backend API]
+        db[(Base de donnees)]
     end
 
     user -->|HTTPS| proxy
-    proxy -->|HTTP / HTTPS| web
-    proxy -->|HTTP / HTTPS (API)| api
-    web -->|HTTP REST / GraphQL| api
-    api -->|SQL / ORM| db
+    proxy -->|HTTP| web
+    proxy -->|HTTP API| api
+    web -->|Appels API| api
+    api -->|Requetes SQL| db
+
 
 ```
