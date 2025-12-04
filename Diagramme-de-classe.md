@@ -40,7 +40,6 @@ classDiagram
     Album "1" --> "0..*" Lien : genere
     Album "0..*" --> "0..*" Photo : contient
 
-classDiagram
     direction LR
 
     class AlbumService {
