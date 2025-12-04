@@ -1,8 +1,8 @@
 ```mermaid
-erDiagram
+classDiagram
+    direction LR
 
-    %% Entités du MCD (pas de types, pas de PK/FK)
-    USER {
+    class USER {
         id_utilisateur
         firstname
         lastname
@@ -11,14 +11,14 @@ erDiagram
         inscription_date
     }
 
-    ALBUM {
+    class ALBUM {
         id_album
         title
         shared
         created_at
     }
 
-    PHOTO {
+    class PHOTO {
         id_photo
         uuid
         size
@@ -27,19 +27,24 @@ erDiagram
         created_at
     }
 
-    LIEN {
+    class LIEN {
         id_lien
         token
         created_at
         expire_at
     }
 
-    %% Associations + cardinalités du MCD
-    USER  ||--o{ ALBUM : "POSSEDER"
-    USER  ||--o{ PHOTO : "POSSEDER"
-    ALBUM ||--o{ LIEN  : "POSSEDER"
+    %% Relations Merise reproduites en UML
 
-    %% relation N,N
-    ALBUM }o--o{ PHOTO : "CONTENIR"
+    %% USER (1) --- (0,n) ALBUM
+    USER "1" --> "0..*" ALBUM : POSSEDER
 
+    %% USER (1) --- (0,n) PHOTO
+    USER "1" --> "0..*" PHOTO : POSSEDER
+
+    %% ALBUM (1) --- (0,n) LIEN
+    ALBUM "1" --> "0..*" LIEN : POSSEDER
+
+    %% ALBUM (0,n) --- (0,n) PHOTO
+    ALBUM "0..*" --> "0..*" PHOTO : CONTENIR
 ```
