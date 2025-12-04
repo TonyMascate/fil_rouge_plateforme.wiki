@@ -2,44 +2,42 @@
 classDiagram
     direction LR
 
-    class "NextJsApp" {
+    class NextJsApp {
         <<component>>
-        +Pages React
-        +App Router / API Routes
-        +SSR / SSG
+        Pages React
+        AppRouter
+        SSR_SSG
     }
 
-    class "NestJsApi" {
+    class NestJsApi {
         <<component>>
-        +Controllers
-        +Services
-        +Repositories
+        Controllers
+        Services
+        Repositories
     }
 
-    class "Database" {
+    class Database {
         <<database>>
-        +Tables
-        +Indexes
-        +Constraints
+        Tables
+        Indexes
+        Constraints
     }
 
-    class "ReverseProxy" {
+    class ReverseProxy {
         <<component>>
-        +Routing
-        +TLS termination
-        +Static assets
+        Routing
+        TLS_termination
     }
 
-    class "BrowserClient" {
+    class BrowserClient {
         <<external>>
-        +HTTP client
-        +Fetch / Axios
+        HTTP_client
     }
 
     BrowserClient --> ReverseProxy : HTTP(S)
-    ReverseProxy --> NextJsApp : HTTP(S)
-    ReverseProxy --> NestJsApi : HTTP(S) API
-    NextJsApp --> NestJsApi : Appels API
-    NestJsApi --> Database : Requêtes SQL / ORM
+    ReverseProxy --> NextJsApp : Web
+    ReverseProxy --> NestJsApi : API
+    NextJsApp --> NestJsApi : fetch_API
+    NestJsApi --> Database : SQL
 
 ```
