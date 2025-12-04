@@ -6,7 +6,6 @@ classDiagram
         <<abstract>>
         +title: string
         +createdAt: \DateTime
-        +rename(newTitle)
     }
 
     class Photo {
@@ -16,10 +15,10 @@ classDiagram
     }
 
     class Album {
-        +id: int
-        +title: string
         +shared: bool
-        +createdAt: \DateTime
+        +addPhoto(photo)
+        +removePhoto(photo)
+        +toggleShare()
     }
 
     class User {
@@ -36,12 +35,15 @@ classDiagram
         +token: string
         +createdAt: \DateTime
         +expireAt: \DateTime
+        +isExpired()
     }
 
     Media <|-- Photo
-    User "1" --> "0..*" Album
-    User "1" --> "0..*" Photo
-    Album "1" --> "0..*" Lien
-    Album "0..*" --> "0..*" Photo
+    Media <|-- Album
+
+    User "1" --> "0..*" Album : possede
+    User "1" --> "0..*" Photo : possede
+    Album "1" --> "0..*" Lien : genere
+    Album "0..*" --> "0..*" Photo : contient
 
 ```
