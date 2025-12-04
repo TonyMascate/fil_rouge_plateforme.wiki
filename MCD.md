@@ -34,7 +34,7 @@ erDiagram
     }
 
     %% Associations du MCD
-    USER  ||--o{ ALBUM : "POSSEDER"
+    USER  ||--|{ ALBUM : "POSSEDER"
     USER  ||--o{ PHOTO : "POSSEDER"
     ALBUM ||--o{ LIEN  : "POSSEDER"
     ALBUM }o--o{ PHOTO : "CONTENIR"
