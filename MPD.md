@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
     USER ||--o{ ALBUM : possede
     USER ||--o{ PHOTO : possede
@@ -44,3 +45,4 @@ erDiagram
         INT id_album PK, FK
         INT id_photo PK, FK
     }
+```
